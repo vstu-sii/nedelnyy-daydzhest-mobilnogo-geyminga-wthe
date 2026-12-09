@@ -1,0 +1,17 @@
+Demo Day quality gates | lab6-quality-demo-v1 | 2026-12-10
+python -m pytest tests -v --color=no
+Windows, Python 3.11.1, pytest 9.2.0
+
+tests/evals/test_demo_quality.py::test_demo_treats_topic_as_text[\u041e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u044f \u043c\u043e\u0431\u0438\u043b\u044c\u043d\u044b\u0445 \u0438\u0433\u0440] PASSED [ 10%]
+tests/evals/test_demo_quality.py::test_demo_treats_topic_as_text[\u041e\u0431\u0437\u043e\u0440 <demo> \u0438 \u0441\u043e\u0431\u044b\u0442\u0438\u044f & \u0442\u0443\u0440\u043d\u0438\u0440\u044b] PASSED [ 20%]
+tests/evals/test_demo_quality.py::test_api_rejects_non_text_topic[None] PASSED [ 30%]
+tests/evals/test_demo_quality.py::test_api_rejects_non_text_topic[topic1] PASSED [ 40%]
+tests/evals/test_demo_quality.py::test_unapproved_model_configuration_is_rejected PASSED [ 50%]
+tests/test_api_fault_tolerance.py::test_model_failure_returns_503_and_releases_usage PASSED [ 60%]
+tests/test_api_fault_tolerance.py::test_database_failure_returns_503 PASSED [ 70%]
+tests/test_model.py::test_generate_digest_returns_expected_fields PASSED [ 80%]
+tests/test_model.py::test_generate_digest_uses_requested_topic PASSED    [ 90%]
+tests/test_model.py::test_generate_digest_has_three_highlights PASSED    [100%]
+============================= 10 passed in 23.36s =============================
+
+Exit status: 0. OpenTelemetry collector was unavailable in the local test environment.
