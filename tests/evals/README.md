@@ -1,5 +1,17 @@
 # Регрессия на релизном теге
 
+## Quality Gates на релизе lab5-quality-v2
+
+[Lab 5 Release Quality Gates](../../.github/workflows/lab5-release-quality-gates.yml) запускается при публикации тега `lab5-quality-v*`. Job `quality-gates` проверяет штатные тесты backend, контракт JSON всех 50 ответов и p95 локального генератора <45 с. Неуспешная проверка возвращает ненулевой код. JSON с результатами сохраняется как артефакт запуска. Синтетические замеры содержательного качества отражены в [финальном отчёте](../../docs/quality/final-quality-report.md).
+
+```bash
+git checkout --detach lab5-quality-v2
+python -m pip install -r backend/requirements-dev.txt
+python -m pytest tests -v
+python -m tests.evals.run_digest_regression --out digest-regression.json --check
+```
+
+[Запуски Quality Gates для тега lab5-quality-v2](https://github.com/vstu-sii/nedelnyy-daydzhest-mobilnogo-geyminga-wthe/actions/workflows/lab5-release-quality-gates.yml?query=branch%3Alab5-quality-v2)
 ## Дайджест на теге lab5-quality-v1
 
 На замороженной версии веб-прототипа прогнаны 50 вызовов локального генератора по 35 кейсам. В первой двадцатке проверены полнота, факты и релевантность, в первой десятке — тон. Результат против каждого порога приведён в [финальном отчёте](../../docs/quality/final-quality-report.md). Генератор не получает статьи, поэтому 0/29 эталонных событий, 0/60 релевантных пунктов и 0 обработанных статей — результаты проверки, свидетельствующие о провале продуктовых порогов.

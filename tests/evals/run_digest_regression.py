@@ -16,10 +16,11 @@ DATASET = Path(__file__).with_name("golden-cases.jsonl")
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--check", action="store_true", help="Enforce release-format and local-latency gates.")
     args = parser.parse_args()
     if os.getenv("MODEL_NAME", DEFAULT_MODEL).strip() != DEFAULT_MODEL:
         parser.error("Use the release's local-demo-model.")
-    data = DATASET.read_bytes()
+    data = DATASET.read_text(encoding="utf-8").encode("utf-8")
     cases = [json.loads(line) for line in data.splitlines() if line.strip()]
 
     rows = []
@@ -67,6 +68,14 @@ def main():
     }
     args.out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({key: value for key, value in report.items() if key != "records"}))
+
+
+    if args.check:
+        if report["valid_schemas"] != report["runs"]:
+            parser.exit(1, "Release gate failed: expected 100% valid JSON payloads.\n")
+        if report["generation_p95_ms"] >= 45_000:
+            parser.exit(1, "Release gate failed: local generation p95 must be below 45 s.\n")
+        print("Release gates passed: 100% valid JSON and local p95 < 45 s.")
 
 
 if __name__ == "__main__":
