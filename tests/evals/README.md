@@ -1,0 +1,34 @@
+# Регрессия на релизном теге
+
+Релиз `lab5-ai-v1`, коммит `919e70f3ddd07702991199d978b3ee0519f1c17c`. Результат локальной проверки 9 декабря 2026 г.
+
+| Проверка | Результат |
+|---|---|
+| Полный набор offline-тестов релизной версии | 17/17, код 0 |
+| Пересчёт сохранённого эксперимента Qwen | 72 ответа, 6 вариантов, код 0 |
+| GitHub Actions при push тега | `Lab5 AI checks / offline-evals` — success |
+| Полный end-to-end прогон с новой генерацией Qwen | Открыт. Установленная сборка PyTorch 2.10.0+cpu возвращает torch.cuda.is_available() = False. |
+| Продуктовые пороги качества недельного дайджеста | Открыты. Зелёный workflow проверяет offline-регрессию AI-компонента. |
+
+В исходной ветке Popov666 дополнительно прошли 5 тестов из docs/tests. Они используют заглушки для пользовательского сценария и валидации входа.
+
+## Воспроизведение
+
+В чистой копии репозитория:
+
+```bash
+git checkout --detach lab5-ai-v1
+git rev-parse HEAD
+python -m unittest discover -s evals -p "test_*.py" -v
+python evals/summarize_results.py
+```
+
+Команда полной генерации из чистой копии на CUDA после установки зависимостей тега:
+
+```bash
+python -m evals.run_release --tag lab5-ai-v1 --gpu-hour-usd 0
+```
+
+Нулевой тариф применим к фактически бесплатной GPU-сессии. Для платной среды указывается её тариф. Генератор записывает `release-results.json`.
+
+[Локальный протокол](regression-run.txt) · [Исходники тестов на теге](https://github.com/vstu-sii/nedelnyy-daydzhest-mobilnogo-geyminga-wthe/tree/lab5-ai-v1/evals) · [Зелёный запуск по тегу](https://github.com/vstu-sii/nedelnyy-daydzhest-mobilnogo-geyminga-wthe/actions/runs/45883225637)
