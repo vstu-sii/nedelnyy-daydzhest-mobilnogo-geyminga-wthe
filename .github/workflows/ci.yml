@@ -1,3 +1,4 @@
+
 name: CI/CD
 
 on:
@@ -7,6 +8,7 @@ on:
       - main
       - lab4-delivery
       - lab5-delivery
+      - lab6-delivery
 
 permissions:
   contents: read
@@ -59,7 +61,7 @@ jobs:
           context: ./backend
           push: true
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/gaming-digest-api:${{ github.ref_name == 'main' && 'latest' || 'lab5-test' }}
+            ${{ secrets.DOCKERHUB_USERNAME }}/gaming-digest-api:${{ github.ref_name == 'main' && 'latest' || github.ref_name == 'lab6-delivery' && 'lab6-test' || github.ref_name == 'lab5-delivery' && 'lab5-test' || 'lab4-test' }}
             ${{ secrets.DOCKERHUB_USERNAME }}/gaming-digest-api:${{ github.sha }}
 
       - name: Build and push Web
@@ -69,5 +71,5 @@ jobs:
           file: ./Dockerfile.web
           push: true
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/gaming-digest-web:${{ github.ref_name == 'main' && 'latest' || 'lab5-test' }}
+            ${{ secrets.DOCKERHUB_USERNAME }}/gaming-digest-web:${{ github.ref_name == 'main' && 'latest' || github.ref_name == 'lab6-delivery' && 'lab6-test' || github.ref_name == 'lab5-delivery' && 'lab5-test' || 'lab4-test' }}
             ${{ secrets.DOCKERHUB_USERNAME }}/gaming-digest-web:${{ github.sha }}
