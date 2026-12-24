@@ -1,0 +1,28 @@
+diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,24 @@
+ # Планировщик питания
++
++## Воспроизведение финального релиза курса
++
++Для проверки конкретной версии используйте тег, а не текущую main:
++
++```bash
++git clone --branch v1.0.0-course-final --single-branch https://github.com/vstu-sii/proekt-planirovschik-pitaniya-dna6.git
++cd proekt-planirovschik-pitaniya-dna6
++git rev-parse HEAD
++cp .env.example .env
++docker compose -f compose.dev.yml up -d --build --wait
++```
++
++Ожидаемый commit: 4f087c6ce9eef6665ab20b844cf168c0cdd1391f.
++В PowerShell вместо cp можно использовать Copy-Item.
++Dev-файл явно задаёт AI_PROVIDER=http и использует локальный HTTP-макет;
++настоящие ключи GigaChat для этого профиля не нужны.
++Проверяйте UI :8080, /health API :8000 и генерацию с последующим чтением плана.
++Один /health не подтверждает работоспособность БД и AI-провайдера.
++Остановка: docker compose -f compose.dev.yml down.
++Не используйте --volumes, если требуется сохранить локальные данные.
+ 
+ План внедрения лабораторной 4: [производственный контур](docs/lab4-operations.md).
