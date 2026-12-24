@@ -65,6 +65,7 @@ services:
     container_name: digest-dev-promtail
     volumes:
       - ./monitoring/promtail.yml:/etc/promtail/config.yml:ro
+      - promtail-data:/tmp
       - /var/run/docker.sock:/var/run/docker.sock:ro
     command:
       - "-config.file=/etc/promtail/config.yml"
@@ -79,7 +80,11 @@ volumes:
   grafana-data:
   loki-data:
   tempo-data:
+  promtail-data:
+    external: true
+    name: digest-dev_promtail-data
 
 networks:
   digest-network:
     external: true
+    name: digest-dev_digest-network
