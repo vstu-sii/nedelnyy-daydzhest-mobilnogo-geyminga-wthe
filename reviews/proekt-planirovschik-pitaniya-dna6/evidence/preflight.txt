@@ -1,0 +1,9 @@
+Observed during preparation:
+git checkout/tag resolved to 4f087c6ce9eef6665ab20b844cf168c0cdd1391f.
+docker --version: command not found in Windows environment.
+No container deployment or timing measured.
+Source inspected: README.md, compose.yaml, compose.dev.yml, compose.observability.yml,
+backend/Dockerfile, .github/workflows/ci.yml, backend/app/main.py, docs/demo/delivery-runbook.md.
+No production traffic or changes were performed.
+README-fix.patch: git apply --cached --check succeeded against the reviewed tag index.
+The reproduction scripts/workflow have been prepared but not executed in this environment.
