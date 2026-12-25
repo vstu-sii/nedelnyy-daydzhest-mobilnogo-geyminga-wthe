@@ -1,0 +1,31 @@
+test_exact_decline_threshold (test_classification.ClassificationTests.test_exact_decline_threshold) ... ok
+test_exact_growth_threshold (test_classification.ClassificationTests.test_exact_growth_threshold) ... ok
+test_fixed_dataset (test_classification.ClassificationTests.test_fixed_dataset) ... ok
+test_invalid_inputs (test_classification.ClassificationTests.test_invalid_inputs) ... ok
+test_plateau_is_yellow (test_classification.ClassificationTests.test_plateau_is_yellow) ... ok
+test_builds_draft_card (test_pipeline.PipelineTests.test_builds_draft_card) ... ok
+test_empty_input_is_rejected (test_pipeline.PipelineTests.test_empty_input_is_rejected) ... ok
+test_invalid_metrics_do_not_call_generator (test_pipeline.PipelineTests.test_invalid_metrics_do_not_call_generator) ... ok
+test_model_failure_is_not_hidden (test_pipeline.PipelineTests.test_model_failure_is_not_hidden) ... ok
+test_truncated_output_blocks_card (test_pipeline.PipelineTests.test_truncated_output_blocks_card) ... ok
+test_wrong_game_id_blocks_card (test_pipeline.PipelineTests.test_wrong_game_id_blocks_card) ... ok
+test_rejects_invalid_classifications (test_validation.ValidationTests.test_rejects_invalid_classifications) ... ok
+test_rejects_invalid_summaries (test_validation.ValidationTests.test_rejects_invalid_summaries) ... ok
+test_rejects_truncated_generation (test_validation.ValidationTests.test_rejects_truncated_generation) ... ok
+test_rejects_unknown_task (test_validation.ValidationTests.test_rejects_unknown_task) ... ok
+test_valid_classification (test_validation.ValidationTests.test_valid_classification) ... ok
+test_valid_summary (test_validation.ValidationTests.test_valid_summary) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.025s
+
+OK
+classify   final              valid=6/12 correct=4 latency=0.890s
+classify   lab3               valid=0/12 correct=0 latency=2.599s
+classify   lab4               valid=12/12 correct=10 latency=0.792s
+summarize  final              valid=12/12 correct=None latency=2.414s
+summarize  lab4               valid=10/12 correct=None latency=2.964s
+summarize  without_grounding  valid=12/12 correct=None latency=4.231s
+
+Проверено ответов: 72
+Метрики сохранены: docs\experiments\qwen\summary.json
